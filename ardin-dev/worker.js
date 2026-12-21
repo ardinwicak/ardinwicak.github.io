@@ -67,6 +67,7 @@ const PERSON = {
   alumniOf: { "@type": "CollegeOrUniversity", name: "Universitas Gadjah Mada" },
   homeLocation: { "@type": "Place", name: "Yogyakarta, Indonesia" },
   knowsAbout: ["Media digital", "Pemasaran digital", "Kecerdasan buatan", "SEO", "Creator economy", "Cloudflare Workers"],
+  memberOf: [{ "@type": "Organization", name: "Partai Rakyat Indonesia, DPD DI Yogyakarta" }, { "@type": "Organization", name: "Gekrafs DIY, Banom Kominfo" }],
   sameAs: SAME_AS,
 };
 
@@ -158,7 +159,9 @@ function home({ tulisan, kegiatan }) {
 <section id="tentang"><div class="w about"><div><div class="sh"><h2>Tentang</h2></div>
 <p><strong>Ardin Wicak</strong> adalah founder Conecta.id, marketplace brand dan kreator, dan membangun ekosistem digital Kedaulatan Rakyat: portal berita, koran digital dan layanan iklan online.</p>
 <p>Alumni Universitas Gadjah Mada. Pengalamannya mencakup penjualan B2B, teknisi jaringan dan mengajar.</p></div>
-<ul class="cred"><li><b>Claude 101</b><small>Claude Academy, Desember 2026 · <a href="https://academy.claude.com/verify/713a50e550c79f73db695c6dcd40e525" rel="noopener">Verifikasi</a></small></li>
+<ul class="cred"><li><b>Wakil Ketua I DPD DI Yogyakarta</b><small>Partai Rakyat Indonesia</small></li>
+<li><b>Ketua Banom Kominfo</b><small>Gekrafs DIY</small></li>
+<li><b>Claude 101</b><small>Claude Academy, Desember 2026 · <a href="https://academy.claude.com/verify/713a50e550c79f73db695c6dcd40e525" rel="noopener">Verifikasi</a></small></li>
 <li><b>AIClub Indonesia</b><small>Anggota terverifikasi</small></li><li><b>Merek Conecta terdaftar di DJKI</b><small>Kementerian Hukum RI</small></li>
 <li><b>Conecta.id terdaftar PSE Lingkup Privat</b><small>Komdigi</small></li></ul></div></section>
 <section id="kontak" class="contact"><div class="w"><h2>Punya proyek digital? Mari ngobrol.</h2><p>Kirim pesan singkat tentang kebutuhan Anda.</p>
