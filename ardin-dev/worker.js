@@ -160,7 +160,7 @@ function home({ tulisan, kegiatan }) {
 <p><strong>Ardin Wicak</strong> adalah founder Conecta.id, marketplace brand dan kreator, dan membangun ekosistem digital Kedaulatan Rakyat: portal berita, koran digital dan layanan iklan online.</p>
 <p>Alumni Universitas Gadjah Mada. Pengalamannya mencakup penjualan B2B, teknisi jaringan dan mengajar.</p></div>
 <ul class="cred"><li><b>Wakil Ketua I DPD DI Yogyakarta</b><small>Partai Rakyat Indonesia</small></li>
-<li><b>Ketua Banom Kominfo</b><small>Gekrafs DIY</small></li>
+<li><b>Ketua Banom Kominfo</b><small>Gekrafs DIY · <a href="https://gekrafs.com/storefront/conecta" rel="noopener">Lihat storefront</a></small></li>
 <li><b>Claude 101</b><small>Claude Academy, Desember 2026 · <a href="https://academy.claude.com/verify/713a50e550c79f73db695c6dcd40e525" rel="noopener">Verifikasi</a></small></li>
 <li><b>AIClub Indonesia</b><small>Anggota terverifikasi</small></li><li><b>Merek Conecta terdaftar di DJKI</b><small>Kementerian Hukum RI</small></li>
 <li><b>Conecta.id terdaftar PSE Lingkup Privat</b><small>Komdigi</small></li></ul></div></section>
