@@ -51,15 +51,15 @@ const KLIEN_JUMLAH = KLIEN.reduce((n, [, l]) => n + l.length, 0);
 const LINIMASA = [
   ["1990-an", "Lahir di Yogyakarta", "Dari pihak ayah, Ardin adalah keturunan Samawi, salah satu pendiri Kedaulatan Rakyat. Dari pihak ibu, garisnya bersambung ke Nitisemito, pengusaha kretek legendaris dari Kudus, meski Ardin sendiri tidak merokok."],
   ["Sampai sekitar 2001", "Masa kecil di Semarang", "Tumbuh di Sampangan dan Bukit Kencana Jaya. Bersekolah di TK Puspa dan TK Ar Ridho, lalu SD Hidayatullah Banyumanik (kelas 1 dan 2) dan SDN Meteseh (kelas 3 sampai 6)."],
-  ["Masa SMP", "Ke Pondok Pesantren Islamic Center Bin Baz, Yogyakarta", "Sempat di SMP 27 Semarang dan SMP Muhammadiyah Gamping, lalu menetap di SMP Bin Baz sampai lulus dengan peringkat kelas selalu di kisaran 1 sampai 4. Ponsel pertamanya Ericsson C25, disusul Nokia 5210: awal ketertarikannya pada teknologi."],
+  ["Masa SMP", "Nyantri di Pondok Pesantren Islamic Center Bin Baz, Yogyakarta", "Sempat di SMP 27 Semarang dan SMP Muhammadiyah Gamping, lalu menetap di SMP Bin Baz sampai lulus dengan peringkat kelas selalu di kisaran 1 sampai 4. Ponsel pertamanya Ericsson C25, disusul Nokia 5210: awal ketertarikannya pada teknologi."],
   ["2006–2007", "Mengajar bahasa Arab sejak SMP", "Di kelas 2 SMP terpilih sebagai satu dari dua santri yang mengajar kelas takhassus (akselerasi) bahasa Arab untuk siswa SMP dan SMA Bin Baz selama setahun. Di kelas yang sama meraih Juara 1 Harapan tahfidz se-Bin Baz."],
   ["2007–2008", "Admin gudang proyek restorasi Pasar Gabusan", "Bekerja sebagai admin gudang PT SAMDEMA di proyek restorasi Pasar Gabusan."],
   ["Masa SMA, 2009", "Mendirikan komunitas basket Tilmidz", "Di kelas 1 SMA Bin Baz, bersama teman mendirikan organisasi basket Tilmidz, lalu membawa timnya bertanding di LA Lights Streetball DIY 2009."],
   ["Setelah SMA", "Teknisi komputer dan jaringan", "Setahun mengikuti sertifikasi teknisi komputer dan jaringan di IMDKOM sambil bekerja di sana sebagai teknisi. Setelah itu masuk Sastra Arab Universitas Gadjah Mada lewat SNMPTN jalur ujian dengan ijazah Paket C."],
-  ["Sejak 2010", "Menulis dan mengoprek web", "Mulai serius di dunia komputer dan membuka blog di Blogger yang masih aktif sampai sekarang. Generasi awal Friendster, Facebook, Yahoo Messenger dan mIRC, lalu ikut mengawali era Android dengan Galaxy Young: root dan ganti ROM, belajar dari Kaskus dan XDA Developers."],
+  ["Sejak 2010", "Menulis dan mengoprek web", "Mulai serius di dunia komputer dan membuka blog di Blogger yang masih aktif sampai sekarang. Sebelumnya ia sudah akrab dengan Friendster, Yahoo Messenger dan mIRC, serta memakai Facebook sejak awal hadir. Ia juga ikut mengawali era Android dengan Galaxy Young: root dan ganti ROM, belajar dari Kaskus dan XDA Developers."],
   ["Masa kuliah", "Basket dan organisasi di UGM", "Kuliah Sastra Arab UGM sampai semester 7. Aktif di UKM basket dan meraih Juara 2 Psycocup (sekitar 2012), serta di IMABA UGM dan LATANSA UGM."],
   ["2012", "Menikah dan menjadi guru", "Menikah di usia muda. Mulai menjadi guru tetap agama di Homeschooling Bustanul Ulum Grojogan (2012–2014)."],
-  ["2013", "Dua gelar hafalan Al-Qur'an", "Juara 3 MHQ Mahasiswa se-Indonesia cabang Juz 30 dalam rangkaian ulang tahun UNY, dan Juara 1 MTQ Kabupaten Sleman cabang hafalan 30 juz dan tafsir bahasa Arab."],
+  ["2013", "Dua juara hafalan Al-Qur'an", "Juara 3 MHQ Mahasiswa se-Indonesia cabang Juz 30 dalam rangkaian ulang tahun UNY, dan Juara 1 MTQ Kabupaten Sleman cabang hafalan 30 juz dan tafsir bahasa Arab."],
   ["2014–2016", "Keuangan proyek perumahan, KR Group", "Di PT Jogja Graha Selaras (KR Group) mengatur arus kas, kas utama, pembayaran tukang dan pemasok, anggaran pemasaran, serta IT kantor. Melapor langsung ke Direktur BP Kedaulatan Rakyat."],
   ["2016–2018", "Digital marketer ritel smartphone", "Sebagai freelancer, merancang kampanye digital untuk menaikkan visibilitas dan penjualan smartphone di Yogyakarta."],
   ["2018–2021", "National Sales Officer, Muncul Grup", "Konsultan, trainer dan teknisi ringan mesin fotokopi untuk pembeli ritel dan grosir B2B di seluruh Indonesia."],
@@ -135,7 +135,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:3px;b
 .w{max-width:1040px;margin:0 auto;padding-left:22px;padding-right:22px}
 h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;margin:0}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;flex-wrap:wrap;column-gap:12px}
 .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;text-decoration:none}.logo i{font-style:normal;color:var(--acc-t)}
 nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover,nav ul a[aria-current]{color:var(--ink)}
 @media (max-width:520px){nav ul{gap:14px;font-size:14px}nav ul li:first-child{display:none}}@media (max-width:400px){nav ul{gap:10px;font-size:13.5px}.logo{font-size:17px}}
@@ -178,7 +178,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 .kr>img{width:200px;height:200px;object-fit:contain;background:#fff;border-radius:24px;padding:16px;border:1px solid var(--line)}@media (max-width:760px){.kr>img{width:120px;height:120px;padding:10px}}
 .kr .lead{margin:10px 0 20px}.kr .cred{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-bottom:16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.tags li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px;background:var(--card)}.tags a{text-decoration:none;font-weight:600}.tags a:hover{color:var(--acc-t)}.tags small{color:var(--mute)}
+.tags li{border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:14.5px;background:var(--card)}.tags a{text-decoration:none;font-weight:600}.tags a:hover{color:var(--acc-t)}.tags small{color:var(--mute)}
 .klien{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .klien h3{font-size:19px;display:flex;justify-content:space-between;gap:8px}.klien h3 span{color:var(--acc-t);font-size:15px}
 .klien ul{margin:4px 0 0;padding:0 0 0 18px;color:var(--mute);font-size:15px}.klien li{margin:3px 0}
@@ -285,6 +285,7 @@ ${klienSection(true)}
   const graph = [
     { "@type": "ProfilePage", "@id": BASE + "/profil#page", url: BASE + "/profil", name: "Profil Ardin Wicak", inLanguage: "id-ID", mainEntity: { "@id": BASE + "/#person" }, isPartOf: { "@id": BASE + "/#site" } },
     PERSON,
+    { "@type": "WebSite", "@id": BASE + "/#site", url: BASE + "/", name: "ardin.dev", publisher: { "@id": BASE + "/#person" }, inLanguage: "id-ID" },
     klienLd(),
   ];
   return page({ path: "/profil", title: "Profil Ardin Wicak | Linimasa, Kedaulatan Rakyat dan klien", desc, body, graph });
@@ -360,9 +361,9 @@ export default {
     if (p === "/robots.txt") return out(preview ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`, "text/plain; charset=utf-8");
     const routes = ["/", "/profil", "/tulisan", "/kegiatan", "/rss.xml", "/sitemap.xml", "/llms.txt"];
     if (!routes.includes(p)) return out(page({ path: p, title: "Halaman tidak ada | Ardin Wicak", desc: "Halaman tidak ditemukan.", body: `<header class="hero w"><h1>Halaman tidak ada.</h1><p class="lead"><a href="/">Kembali ke beranda</a></p></header>`, graph: [PERSON] }), "text/html; charset=utf-8", 404);
-    const data = await loadData();
-    if (p === "/") res = out(home(data), "text/html; charset=utf-8");
-    else if (p === "/profil") res = out(profil(), "text/html; charset=utf-8");
+    const data = p === "/profil" ? null : await loadData();
+    if (p === "/profil") res = out(profil(), "text/html; charset=utf-8");
+    else if (p === "/") res = out(home(data), "text/html; charset=utf-8");
     else if (p === "/tulisan") res = out(listPage(p, "Tulisan", `Semua tulisan Ardin Wicak di kr.co.id dan situs lain, diperbarui otomatis. Saat ini ${data.tulisan.length} tulisan.`, data.tulisan), "text/html; charset=utf-8");
     else if (p === "/kegiatan") res = out(listPage(p, "Kegiatan", "Kegiatan, sertifikasi dan acara yang diikuti Ardin Wicak.", data.kegiatan), "text/html; charset=utf-8");
     else if (p === "/rss.xml") res = out(rss(data.tulisan), "application/rss+xml; charset=utf-8");
