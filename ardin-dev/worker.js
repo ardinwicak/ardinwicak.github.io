@@ -149,7 +149,7 @@ nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}n
 .btn:hover{border-color:var(--ink)}.btn.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .stats{display:flex;flex-wrap:wrap;gap:36px;margin:44px 0 0;padding:0;list-style:none}
 .stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:34px;line-height:1}.stats span{font-size:14px;color:var(--mute)}
-section{padding:52px 0;border-top:1px solid var(--line)}
+section{padding:52px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
 .sh h2{font-size:clamp(28px,4vw,40px)}.sh a{color:var(--acc-t);font-weight:600;text-decoration:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
