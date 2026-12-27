@@ -131,6 +131,8 @@ const PERSON = {
     { "@type": "EducationalOccupationalCredential", name: "Content Creator TikTok", credentialCategory: "certificate", dateCreated: "2026", recognizedBy: { "@type": "Organization", name: "Kedaulatan Rakyat" } },
     { "@type": "EducationalOccupationalCredential", name: "Teknisi komputer, laptop dan jaringan", credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: "IMDKOM" } },
     { "@type": "EducationalOccupationalCredential", name: "Pemasaran online (Gapura Digital)", credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: "Google" } },
+    { "@type": "EducationalOccupationalCredential", name: "Produksi, distribusi dan pemasaran UMKM", credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: "Dinas Koperasi DIY" } },
+    { "@type": "EducationalOccupationalCredential", name: "Pelatihan pengembangan karakter", credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: "ESQ" } },
   ],
   memberOf: [{ "@type": "Organization", name: "Partai Rakyat Indonesia, DPD DI Yogyakarta" }, { "@type": "Organization", name: "Gekrafs DIY, Banom Kominfo" }, { "@type": "Organization", name: "Relawan Peduli Muslim" }, { "@type": "Organization", name: "Radio Antar Penduduk Indonesia (RAPI)" }],
   sameAs: SAME_AS,
@@ -143,10 +145,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 a{color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
 .w{max-width:1040px;margin:0 auto;padding-left:22px;padding-right:22px}
 h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;margin:0}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;flex-wrap:wrap;column-gap:12px}
+body>nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body>nav .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;flex-wrap:wrap;column-gap:12px}
 .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;text-decoration:none}.logo i{font-style:normal;color:var(--acc-t)}
-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover,nav ul a[aria-current]{color:var(--ink)}
+body>nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover,nav ul a[aria-current]{color:var(--ink)}
 @media (max-width:520px){nav ul{gap:14px;font-size:14px}nav ul li:first-child{display:none}}@media (max-width:400px){nav ul{gap:10px;font-size:13.5px}.logo{font-size:17px}}
 .hero{padding-top:64px;padding-bottom:48px}
 .hero img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);display:block;margin-bottom:22px}
@@ -201,14 +203,14 @@ figure{margin:24px 0 0}figure img{width:100%;height:auto;border-radius:var(--r);
 .wiki{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:40px;padding-top:44px;padding-bottom:40px}
 .wlead{grid-column:1;grid-row:1}.wlead h1{font-size:clamp(36px,6vw,56px);line-height:1.05}.wlead>p:not(.kick):not(.upd){font-size:17.5px;margin:0 0 14px;max-width:68ch}.wlead a{color:var(--acc-t)}
 .upd{font-size:13.5px;color:var(--mute);margin:8px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.ibox{grid-column:2;grid-row:1/span 2;align-self:start;position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;font-size:14px}
+.ibox{grid-column:2;grid-row:1/span 2;align-self:start;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;font-size:14px}
 .ib-t{display:block;text-align:center;font-family:"Bricolage Grotesque",sans-serif;font-size:20px;margin-bottom:10px}
 .ibox img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:10px}
 .ibox table{width:100%;border-collapse:collapse}.ibox th,.ibox td{text-align:left;vertical-align:top;padding:7px 4px;border-top:1px solid var(--line)}.ibox th{width:38%;font-weight:600}.ibox td{color:var(--mute)}.ibox a{color:var(--acc-t)}
 .ib-cta{display:grid;gap:8px;margin-top:12px}.ib-cta .btn{justify-content:center;min-height:44px;font-size:14.5px;color:inherit}.ib-cta .btn.p{color:var(--acc-ink)}
 .wbody{grid-column:1;grid-row:2;min-width:0}
 .wbody h2{font-size:clamp(24px,3.4vw,30px);margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
-.wbody h3{font-size:19px;margin:24px 0 8px;scroll-margin-top:70px}.wbody p,.wbody li{color:var(--mute);font-size:16px;max-width:72ch}.wbody p{margin:0 0 14px}
+.wbody>h3{font-size:19px;margin:24px 0 8px;scroll-margin-top:70px}.wbody>p,.wbody>ul>li,.wbody>ol>li,.wkr p{color:var(--mute);font-size:16px;max-width:72ch}.wbody>p,.wkr p{margin:0 0 14px}
 .wbody a{color:var(--acc-t)}.wbody .tl h3{margin:2px 0 4px}.wbody .cred,.wbody .tags{margin:12px 0}.wbody .cred{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .toc{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin:6px 0 4px;font-size:15px}
 .toc ol{list-style:none;margin:6px 0 0;padding:0}.toc ol ol{padding-left:22px;margin:0}.toc li{margin:3px 0}.toc a{text-decoration:none;color:var(--ink)}.toc a:hover{color:var(--acc-t)}.toc span{color:var(--mute);margin-right:4px}
@@ -349,7 +351,7 @@ function profil() {
   const body = `<div class="w wiki">
 <header class="wlead"><p class="kick">Profil · Biografi</p><h1>Ardin Wicak</h1><p class="upd">Diperbarui <time datetime="${PROFIL_DIPERBARUI}">${tgl(PROFIL_DIPERBARUI)}</time></p>
 <p><b>Ardin Wicak</b> (lahir di Yogyakarta, 1990-an) adalah pengusaha digital Indonesia, pendiri <a href="https://conecta.id" rel="noopener">Conecta.id</a>, pemegang saham PT BP Kedaulatan Rakyat dan Ketua Arsip dan Epaper Litbang <a href="https://www.kr.co.id" rel="noopener">Kedaulatan Rakyat</a>. Ia membangun ekosistem digital Kedaulatan Rakyat, termasuk Epaper KR, Iklan KR dan portal kr.co.id, serta lulus Claude 101 dari Claude Academy milik Anthropic pada Desember 2026.${ref(1)}</p>
-<p>Ia berpengalaman lebih dari 10 tahun di sales B2B, pemasaran digital dan operasional. Latar belakangnya berakar di pesantren dan bahasa Arab: ia pernah mengajar bahasa Arab sejak SMP dan meraih juara hafalan Al-Qur'an tingkat kabupaten dan nasional. Ia menjabat Ketua Banom Kominfo Gekrafs DIY.</p></header>
+<p>Ia berpengalaman lebih dari 10 tahun di sales B2B, pemasaran digital dan operasional. Latar belakangnya berakar pada pesantren dan bahasa Arab: ia sudah mengajar bahasa Arab sejak SMP dan meraih juara hafalan Al-Qur'an tingkat kabupaten dan nasional. Ia menjabat Ketua Banom Kominfo Gekrafs DIY.</p></header>
 ${ibox}
 <article class="wbody">${toc}
 ${h2("awal", "Kehidupan awal dan pendidikan")}
@@ -357,17 +359,17 @@ ${h2("awal", "Kehidupan awal dan pendidikan")}
 <p>Setelah sempat bersekolah di SMP 27 Semarang dan SMP Muhammadiyah Gamping, ia menempuh SMP dan SMA di Pondok Pesantren Islamic Center Bin Baz, Yogyakarta, dengan peringkat kelas selalu di kisaran 1 sampai 4. Pada 2006–2007, di kelas 2 SMP, ia terpilih sebagai satu dari dua santri yang mengajar kelas takhassus bahasa Arab untuk siswa SMP dan SMA selama setahun, dan meraih Juara 1 Harapan tahfidz se-Bin Baz. Di kelas 1 SMA ia ikut mendirikan komunitas basket Tilmidz dan membawa timnya ke LA Lights Streetball DIY 2009.</p>
 <p>Selepas SMA ia setahun mengikuti sertifikasi teknisi komputer dan jaringan di IMDKOM sambil bekerja sebagai teknisi di sana. Ia lalu masuk Sastra Arab Universitas Gadjah Mada lewat SNMPTN jalur ujian dengan ijazah Paket C dan kuliah sampai semester 7, aktif di UKM basket, IMABA UGM dan LATANSA UGM. Kini ia menempuh S1 Sastra Inggris di Universitas Terbuka.</p>
 ${h3("melek", "Melek teknologi sejak awal")}
-<p>Ardin tumbuh bersama setiap gelombang teknologi. Ponsel pertamanya Ericsson C25 semasa SMP, disusul Nokia 5210 di kelas 2. Ia termasuk generasi awal pengguna Friendster, Yahoo Messenger dan mIRC, dan memakai Facebook sejak awal kemunculannya. Saat Android datang, ia langsung mengoprek Samsung Galaxy Young: root dan ganti ROM, belajar dari forum Kaskus dan XDA Developers. Sejak 2010 ia menulis dan mengutak-atik web di Blogger, kebiasaan yang kini berlanjut ke Cloudflare Workers, SEO untuk mesin pencari berbasis AI, dan Claude dari Anthropic.</p>
+<p>Ardin tumbuh bersama setiap gelombang teknologi. Ponsel pertamanya Ericsson C25 semasa SMP, disusul Nokia 5210 di kelas 2. Ia sudah aktif di Friendster, Yahoo Messenger dan mIRC, dan memakai Facebook sejak awal kemunculannya. Saat Android datang, ia langsung mengoprek Samsung Galaxy Young: root dan ganti ROM, belajar dari forum Kaskus dan XDA Developers. Sejak 2010 ia menulis dan mengutak-atik web di Blogger, kebiasaan yang kini berlanjut ke Cloudflare Workers, SEO untuk mesin pencari berbasis AI, dan Claude dari Anthropic.</p>
 ${h2("karier", "Karier")}
 ${h3("karier-awal", "Awal karier")}
-<p>Pengalaman kerjanya dimulai sebagai admin gudang PT SAMDEMA di proyek restorasi Pasar Gabusan (2007–2008). Pada 2012–2014 ia menjadi guru tetap agama di Homeschooling Bustanul Ulum Grojogan. Pada 2014–2016 ia memegang keuangan proyek perumahan PT Jogja Graha Selaras (KR Group): mengatur arus kas, kas utama, pembayaran tukang dan pemasok, anggaran pemasaran serta IT kantor, dan melapor langsung ke Direktur BP Kedaulatan Rakyat.</p>
+<p>Selepas mengajar di Bin Baz, ia bekerja sebagai admin gudang PT SAMDEMA di proyek restorasi Pasar Gabusan (2007–2008). Pada 2012–2014 ia menjadi guru tetap agama di Homeschooling Bustanul Ulum Grojogan. Pada 2014–2016 ia memegang keuangan proyek perumahan PT Jogja Graha Selaras (KR Group): mengatur arus kas, kas utama, pembayaran tukang dan pemasok, anggaran pemasaran serta IT kantor, dan melapor langsung ke Direktur BP Kedaulatan Rakyat.</p>
 ${h3("penjualan", "Penjualan dan pemasaran")}
 <p>Pada 2016–2018 ia bekerja lepas sebagai digital marketer ritel smartphone di Yogyakarta. Pada 2018–2021 ia menjadi National Sales Officer Muncul Grup: konsultan, trainer dan teknisi ringan mesin fotokopi untuk pembeli ritel dan grosir B2B di seluruh Indonesia. Pada 2021–2026 ia menjadi ujung tombak Sales B2B Project di Qhomemart untuk proyek material bangunan, melayani kontraktor, developer perumahan dan instansi di Yogyakarta, sekaligus key account officer konsumen VIP dan product specifier.</p>
 ${h3("kr", "Kedaulatan Rakyat")}
-<div class="wkr"><img src="${KR_IMG}" alt="Logo Kedaulatan Rakyat" width="96" height="96" loading="lazy"><p>Kedaulatan Rakyat adalah portofolio terbesarnya saat ini. Ia pemegang saham PT BP Kedaulatan Rakyat dan Ketua Arsip dan Epaper Litbang KR. Sejak April 2026 ia menjadi Staf Direktur R&amp;D KR Group (berbasis proyek): melakukan riset diversifikasi bisnis, memimpin pengadaan dan instalasi charger kendaraan listrik sampai beroperasi, dan mengembangkan infrastruktur kr.co.id.</p></div>
+<div class="wkr"><img src="${KR_IMG}" alt="Logo Kedaulatan Rakyat" width="96" height="96" loading="lazy"><p>Kedaulatan Rakyat, yang didirikan antara lain oleh leluhurnya Samawi, adalah portofolio terbesarnya saat ini. Ia pemegang saham PT BP Kedaulatan Rakyat dan Ketua Arsip dan Epaper Litbang KR. Sejak April 2026 ia menjadi Staf Direktur R&amp;D KR Group (berbasis proyek): melakukan riset diversifikasi bisnis, memimpin pengadaan dan instalasi charger kendaraan listrik sampai beroperasi, dan mengembangkan infrastruktur kr.co.id.</p></div>
 <ul class="cred">${peran}</ul><ul class="tags">${krKarya}</ul>
 ${h3("conecta", "Conecta.id")}
-<p>Ardin mendirikan <a href="https://conecta.id" rel="noopener">Conecta.id</a>, marketplace yang mempertemukan brand dengan influencer dan kreator untuk kampanye digital dan konten UGC. Merek Conecta terdaftar di DJKI Kementerian Hukum dan Conecta.id terdaftar sebagai PSE Lingkup Privat di Komdigi. Karya digital lainnya antara lain agregator rilis pemerintah Jogja, tema portal kr.co.id dan Homedroid MCP (lihat <a href="/#karya">Karya pilihan</a>).</p>
+<p>Ardin mendirikan <a href="https://conecta.id" rel="noopener">Conecta.id</a>, marketplace yang mempertemukan brand dengan influencer dan kreator untuk kampanye digital dan konten UGC. Merek Conecta terdaftar di DJKI Kementerian Hukum dan Conecta.id terdaftar sebagai PSE Lingkup Privat di Komdigi. Karya digital lainnya antara lain agregator rilis pemerintah Jogja, tema portal kr.co.id dan Homedroid MCP (lihat <a href="/#karya">Karya pilihan</a>). Ia juga menulis tentang teknologi, ekonomi dan kebijakan publik di kr.co.id dan situs lain.${ref(3)}</p>
 ${h2("sertifikasi", "Sertifikasi")}
 <div class="cert"><img src="/img/claude-101-anthropic.webp" alt="Lencana Claude 101 dari Claude Academy (Anthropic), diterbitkan 16 Desember 2026" width="320" height="240" loading="lazy"><div><p class="kick">Anthropic · Claude Academy</p><h3>Claude 101</h3><p>Diterbitkan 16 Desember 2026. Kursus resmi Anthropic tentang dasar-dasar memakai Claude, model AI buatan Anthropic.</p><a class="btn p" href="${CLAUDE_VERIFY}" rel="noopener">Verifikasi sertifikat ↗</a></div></div>
 <ul class="cred">${sert}</ul>
@@ -386,7 +388,7 @@ ${h2("pribadi", "Kehidupan pribadi")}
 ${h2("linimasa", "Linimasa")}
 <ol class="tl">${tl}</ol>
 ${h2("referensi", "Referensi")}
-<ol class="refs"><li id="ref-1"><a href="${CLAUDE_VERIFY}" rel="noopener">Verifikasi lencana Claude 101</a>, Claude Academy (Anthropic), 16 Desember 2026.</li><li id="ref-2"><a href="${GEKRAFS_URL}" rel="noopener">Storefront Conecta di Gekrafs</a>, Gekrafs.</li><li id="ref-3"><a href="/tulisan">Daftar tulisan Ardin Wicak</a> di kr.co.id dan situs lain, ardin.dev.</li></ol>
+<ol class="refs"><li id="ref-1"><a href="${CLAUDE_VERIFY}" rel="noopener">Verifikasi lencana Claude 101</a>, Claude Academy (Anthropic), 16 Desember 2026.</li><li id="ref-2"><a href="${GEKRAFS_URL}" rel="noopener">Storefront Conecta</a>, Gekrafs.</li><li id="ref-3"><a href="/tulisan">Daftar tulisan Ardin Wicak</a> di kr.co.id dan situs lain, ardin.dev.</li></ol>
 ${h2("pranala", "Pranala luar")}
 ${ul([`<a href="/">ardin.dev</a>, situs resmi`, `<a href="https://conecta.id" rel="noopener">conecta.id</a>`, `<a href="https://www.kr.co.id" rel="noopener">kr.co.id</a>, <a href="https://epaper.kr.co.id" rel="noopener">epaper.kr.co.id</a>, <a href="https://iklan.kr.co.id" rel="noopener">iklan.kr.co.id</a>`, ...SAME_AS.filter((u) => !u.includes("github.io")).map((u) => `<a href="${u}" rel="me noopener">${u.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>`)])}
 </article></div>
