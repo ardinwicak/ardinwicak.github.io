@@ -222,9 +222,11 @@ figure{margin:24px 0 0}figure img{width:100%;height:auto;border-radius:var(--r);
 .wkr{display:flex;gap:16px;align-items:flex-start}.wkr img{flex:none;width:72px;height:72px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;border:1px solid var(--line)}
 .cert{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--acc);border-radius:var(--r);padding:18px;margin:8px 0 12px}
 .cert img{width:220px;max-width:100%;height:auto;border-radius:12px}.cert>div{flex:1 1 220px}.cert h3{font-size:24px;margin:0 0 6px}.cert .kick{margin:0 0 6px}.cert .btn{margin-top:4px;text-decoration:none}.wbody .cert .btn.p{color:var(--acc-ink)}
-@media (max-width:860px){.wiki{grid-template-columns:1fr}.ibox{grid-column:1;grid-row:2;position:static;max-height:none;overflow:visible;margin:8px 0 10px}.ibox img{max-width:220px;margin:0 auto 10px}.wbody{grid-row:3}}`;
+.hp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}.hp-lead{font-size:17.5px;max-width:68ch;margin:0 0 16px}
+.hp-toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0}.hp-toc a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14.5px}.hp-toc a:hover{border-color:var(--acc);color:var(--acc-t)}
+.hp .btn.p{text-decoration:none}.ibox.hp-box{grid-column:auto;grid-row:auto;position:static;max-height:none;overflow:visible}
+@media (max-width:860px){.hp{grid-template-columns:1fr}.wiki{grid-template-columns:1fr}.ibox{grid-column:1;grid-row:2;position:static;max-height:none;overflow:visible;margin:8px 0 10px}.ibox img{max-width:220px;margin:0 auto 10px}.wbody{grid-row:3}}`;
 
-const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c6f135'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%230e0f12'%3EAW%3C/text%3E%3C/svg%3E";
 
 function page({ path, title, desc, body, graph }) {
   const url = BASE + path;
@@ -234,7 +236,7 @@ function page({ path, title, desc, body, graph }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta name="author" content="Ardin Wicak"><meta name="theme-color" content="#0e0f12">
 <meta property="og:type" content="${path === "/" ? "profile" : "website"}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${PHOTO}"><meta property="og:locale" content="id_ID"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@ardinwicak">
-<link rel="icon" href="${ICON}"><link rel="alternate" type="application/rss+xml" title="Tulisan Ardin Wicak" href="${BASE}/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="alternate" type="application/rss+xml" title="Tulisan Ardin Wicak" href="${BASE}/rss.xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>
 <style>${CSS}</style></head><body>
@@ -279,6 +281,11 @@ function home({ tulisan, kegiatan }) {
 <p class="lead">Founder Conecta.id dan pembangun ekosistem digital Kedaulatan Rakyat. Menulis tentang teknologi, ekonomi dan kebijakan publik dari Yogyakarta.</p>
 <div class="cta"><a class="btn p" href="#karya">Lihat karya</a><a class="btn" href="/tulisan">Baca tulisan</a></div>
 <ul class="stats"><li><b>${tulisan.length}</b><span>tulisan terbit</span></li><li><b>6+</b><span>produk dan situs live</span></li><li><b>2010</b><span>mulai berkarya di web</span></li></ul></header>
+<section id="profil-singkat"><div class="w hp"><div><div class="sh"><h2>Profil singkat</h2><a href="/profil">Biografi lengkap →</a></div>
+<p class="hp-lead">${esc(RINGKAS)}</p>
+<nav class="hp-toc" aria-label="Isi biografi"><ul>${BAGIAN.filter(([id]) => !["referensi", "pranala"].includes(id)).map(([id, t]) => `<li><a href="/profil#${id}">${t}</a></li>`).join("")}</ul></nav>
+<a class="btn p" href="/profil">Baca biografi lengkap</a></div>
+<aside class="ibox hp-box" aria-label="Kotak info Ardin Wicak"><b class="ib-t">Ardin Wicak</b><table><tbody>${ibRows("/profil")}</tbody></table></aside></div></section>
 ${krSection()}
 <section id="karya"><div class="w"><div class="sh"><h2>Karya pilihan</h2></div><div class="grid">${karya}</div></div></section>
 ${klienSection(false)}
@@ -323,21 +330,23 @@ const BAGIAN = [
   ["pranala", "Pranala luar", []],
 ];
 
-function profil() {
-  const ref = (n) => `<sup class="ref"><a href="#ref-${n}">[${n}]</a></sup>`;
-  const ul = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-  const toc = `<nav class="toc" aria-label="Daftar isi"><b>Daftar isi</b><ol>${BAGIAN.map(([id, t, sub], i) => `<li><a href="#${id}"><span>${i + 1}</span> ${t}</a>${sub.length ? `<ol>${sub.map(([sid, st], j) => `<li><a href="#${sid}"><span>${i + 1}.${j + 1}</span> ${st}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}</ol></nav>`;
-  const ibox = `<aside class="ibox" aria-label="Kotak info"><b class="ib-t">Ardin Wicak</b><img src="${PHOTO}" alt="Foto Ardin Wicak" width="240" height="240" loading="eager"><table><tbody>
-<tr><th scope="row">Lahir</th><td>1990-an<br>Yogyakarta, Indonesia</td></tr>
+const ibRows = (pre) => `<tr><th scope="row">Lahir</th><td>1990-an<br>Yogyakarta, Indonesia</td></tr>
 <tr><th scope="row">Kebangsaan</th><td>Indonesia</td></tr>
 <tr><th scope="row">Pendidikan</th><td>Sastra Arab, Universitas Gadjah Mada (sampai semester 7)<br>Sastra Inggris, Universitas Terbuka (berjalan)</td></tr>
 <tr><th scope="row">Pekerjaan</th><td>Pendiri Conecta.id<br>Staf Direktur R&amp;D, KR Group</td></tr>
 <tr><th scope="row">Dikenal atas</th><td>Ekosistem digital Kedaulatan Rakyat, Conecta.id</td></tr>
 <tr><th scope="row">Jabatan</th><td>Ketua Arsip dan Epaper, Litbang KR<br>Ketua Banom Kominfo, Gekrafs DIY<br>Wakil Ketua I DPD DI Yogyakarta, Partai Rakyat Indonesia</td></tr>
-<tr><th scope="row">Sertifikasi</th><td><a href="#sertifikasi">Claude 101, Anthropic (2026)</a><br>dan ${SERTIFIKASI.length} sertifikat lain</td></tr>
+<tr><th scope="row">Sertifikasi</th><td><a href="${pre}#sertifikasi">Claude 101, Anthropic (2026)</a><br>dan ${SERTIFIKASI.length} sertifikat lain</td></tr>
 <tr><th scope="row">Situs web</th><td><a href="/">ardin.dev</a></td></tr>
 <tr><th scope="row">Media sosial</th><td><a href="https://www.instagram.com/ardinwicak/" rel="me noopener">@ardinwicak</a></td></tr>
-</tbody></table><div class="ib-cta"><a class="btn p" href="https://www.instagram.com/ardinwicak/" rel="noopener">Ikuti di Instagram</a><a class="btn" href="https://www.linkedin.com/in/ardinwicak/" rel="noopener">Terhubung di LinkedIn</a></div></aside>`;
+`;
+
+function profil() {
+  const ref = (n) => `<sup class="ref"><a href="#ref-${n}">[${n}]</a></sup>`;
+  const ul = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  const toc = `<nav class="toc" aria-label="Daftar isi"><b>Daftar isi</b><ol>${BAGIAN.map(([id, t, sub], i) => `<li><a href="#${id}"><span>${i + 1}</span> ${t}</a>${sub.length ? `<ol>${sub.map(([sid, st], j) => `<li><a href="#${sid}"><span>${i + 1}.${j + 1}</span> ${st}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}</ol></nav>`;
+  const ibox = `<aside class="ibox" aria-label="Kotak info"><b class="ib-t">Ardin Wicak</b><img src="${PHOTO}" alt="Foto Ardin Wicak" width="240" height="240" loading="eager"><table><tbody>
+${ibRows("")}</tbody></table><div class="ib-cta"><a class="btn p" href="https://www.instagram.com/ardinwicak/" rel="noopener">Ikuti di Instagram</a><a class="btn" href="https://www.linkedin.com/in/ardinwicak/" rel="noopener">Terhubung di LinkedIn</a></div></aside>`;
   const peran = KR_PERAN.map(([b, k]) => `<li><b>${esc(b)}</b><small>${esc(k)}</small></li>`).join("");
   const krKarya = KR_KARYA.map(([n, d, u]) => `<li>${u ? `<a href="${u}" rel="noopener">${esc(n)} ↗</a>` : `<b>${esc(n)}</b>`} <small>${esc(d)}</small></li>`).join("");
   const tl = LINIMASA.map(([y, h, t]) => `<li>${/^\d{4}(–\d{4})?$/.test(y) ? `<time datetime="${y.slice(0, 4)}">${esc(y)}</time>` : `<span class="t">${esc(y)}</span>`}<h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join("");
