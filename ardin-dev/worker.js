@@ -76,6 +76,14 @@ const SEKILAS = [
   ["Organisasi", ["Gekrafs DIY, Ketua Banom Kominfo", "Partai Rakyat Indonesia, DPD DI Yogyakarta", "Relawan Peduli Muslim", "Radio Antar Penduduk Indonesia (RAPI)", "IMABA UGM dan LATANSA UGM"]],
 ];
 const PENGHARGAAN = ["Juara 1 MTQ Kabupaten Sleman cabang hafalan 30 juz dan tafsir bahasa Arab (2013)", "Juara 3 MHQ Mahasiswa se-Indonesia cabang Juz 30 (2013)", "Juara 2 Psycocup basket (sekitar 2012)", "Juara 1 Harapan tahfidz se-Bin Baz"];
+const SERTIFIKASI = [
+  ["Content Creator TikTok", "Kedaulatan Rakyat", "Januari sampai Juni 2026", "2026"],
+  ["The Amazing You 2020", "ESQ Leadership Center", "Desember 2020", "2020-12"],
+  ["ESQ Training Online", "ESQ Leadership Center", "2020", "2020"],
+  ["Gapura Digital Yogyakarta, kelas pemasaran online", "Google", "April 2020", "2020-04"],
+  ["Produksi, distribusi dan pemasaran UMKM", "Dinas Koperasi DIY", "", ""],
+  ["Teknisi komputer, laptop dan jaringan", "IMDKOM", "setahun selepas SMA", ""],
+];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clean = (s) => String(s ?? "").replace(/Ardinsyah|Wicaksana/gi, "").replace(/\s+/g, " ").trim();
@@ -128,11 +136,7 @@ const PERSON = {
   award: PENGHARGAAN,
   hasCredential: [
     { "@type": "EducationalOccupationalCredential", name: "Claude 101", credentialCategory: "certificate", dateCreated: "2026-12-16", url: "https://academy.claude.com/verify/713a50e550c79f73db695c6dcd40e525", recognizedBy: { "@type": "Organization", name: "Anthropic", url: "https://www.anthropic.com" } },
-    { "@type": "EducationalOccupationalCredential", name: "Content Creator TikTok", credentialCategory: "certificate", dateCreated: "2026", recognizedBy: { "@type": "Organization", name: "Kedaulatan Rakyat" } },
-    { "@type": "EducationalOccupationalCredential", name: "Teknisi komputer, laptop dan jaringan", credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: "IMDKOM" } },
-    { "@type": "EducationalOccupationalCredential", name: "Pemasaran online (Gapura Digital)", credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: "Google" } },
-    { "@type": "EducationalOccupationalCredential", name: "Produksi, distribusi dan pemasaran UMKM", credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: "Dinas Koperasi DIY" } },
-    { "@type": "EducationalOccupationalCredential", name: "Pelatihan pengembangan karakter", credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: "ESQ" } },
+    ...SERTIFIKASI.map(([name, org, , d]) => ({ "@type": "EducationalOccupationalCredential", name, credentialCategory: "certificate", ...(d ? { dateCreated: d } : {}), recognizedBy: { "@type": "Organization", name: org } })),
   ],
   memberOf: [{ "@type": "Organization", name: "Partai Rakyat Indonesia, DPD DI Yogyakarta" }, { "@type": "Organization", name: "Gekrafs DIY, Banom Kominfo" }, { "@type": "Organization", name: "Relawan Peduli Muslim" }, { "@type": "Organization", name: "Radio Antar Penduduk Indonesia (RAPI)" }],
   sameAs: SAME_AS,
@@ -304,13 +308,6 @@ ${klienSection(false)}
 const PROFIL_DIPERBARUI = "2026-12-27";
 const CLAUDE_VERIFY = "https://academy.claude.com/verify/713a50e550c79f73db695c6dcd40e525";
 const GEKRAFS_URL = "https://gekrafs.com/storefront/conecta";
-const SERTIFIKASI = [
-  ["Content Creator TikTok", "Kedaulatan Rakyat", "Januari sampai Juni 2026"],
-  ["Teknisi komputer, laptop dan jaringan", "IMDKOM", "setahun selepas SMA"],
-  ["Pemasaran online (Gapura Digital)", "Google", ""],
-  ["Produksi, distribusi dan pemasaran UMKM", "Dinas Koperasi DIY", ""],
-  ["Pelatihan pengembangan karakter", "ESQ", ""],
-];
 const RINGKAS = "Ardin Wicak adalah pengusaha digital Indonesia asal Yogyakarta, pendiri Conecta.id, pemegang saham PT BP Kedaulatan Rakyat dan Ketua Arsip dan Epaper Litbang Kedaulatan Rakyat. Ia membangun ekosistem digital Kedaulatan Rakyat, termasuk Epaper KR, Iklan KR dan portal kr.co.id, dan lulus Claude 101 dari Claude Academy milik Anthropic pada Desember 2026.";
 const BAGIAN = [
   ["awal", "Kehidupan awal dan pendidikan", [["melek", "Melek teknologi sejak awal"]]],
@@ -337,7 +334,7 @@ function profil() {
 <tr><th scope="row">Pekerjaan</th><td>Pendiri Conecta.id<br>Staf Direktur R&amp;D, KR Group</td></tr>
 <tr><th scope="row">Dikenal atas</th><td>Ekosistem digital Kedaulatan Rakyat, Conecta.id</td></tr>
 <tr><th scope="row">Jabatan</th><td>Ketua Arsip dan Epaper, Litbang KR<br>Ketua Banom Kominfo, Gekrafs DIY<br>Wakil Ketua I DPD DI Yogyakarta, Partai Rakyat Indonesia</td></tr>
-<tr><th scope="row">Sertifikasi</th><td><a href="#sertifikasi">Claude 101, Anthropic (2026)</a></td></tr>
+<tr><th scope="row">Sertifikasi</th><td><a href="#sertifikasi">Claude 101, Anthropic (2026)</a><br>dan ${SERTIFIKASI.length} sertifikat lain</td></tr>
 <tr><th scope="row">Situs web</th><td><a href="/">ardin.dev</a></td></tr>
 <tr><th scope="row">Media sosial</th><td><a href="https://www.instagram.com/ardinwicak/" rel="me noopener">@ardinwicak</a></td></tr>
 </tbody></table><div class="ib-cta"><a class="btn p" href="https://www.instagram.com/ardinwicak/" rel="noopener">Ikuti di Instagram</a><a class="btn" href="https://www.linkedin.com/in/ardinwicak/" rel="noopener">Terhubung di LinkedIn</a></div></aside>`;
@@ -345,7 +342,7 @@ function profil() {
   const krKarya = KR_KARYA.map(([n, d, u]) => `<li>${u ? `<a href="${u}" rel="noopener">${esc(n)} ↗</a>` : `<b>${esc(n)}</b>`} <small>${esc(d)}</small></li>`).join("");
   const tl = LINIMASA.map(([y, h, t]) => `<li>${/^\d{4}(–\d{4})?$/.test(y) ? `<time datetime="${y.slice(0, 4)}">${esc(y)}</time>` : `<span class="t">${esc(y)}</span>`}<h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join("");
   const grup = KLIEN.map(([sek, l]) => `<article class="card"><h3>${esc(sek)} <span>${l.length}</span></h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
-  const sert = SERTIFIKASI.map(([n, o, w]) => `<li><b>${esc(n)}</b><small>${esc(o)}${w ? ", " + esc(w) : ""}</small></li>`).join("");
+  const sert = SERTIFIKASI.map(([n, o, w, d]) => `<li><b>${esc(n)}</b><small>${esc(o)}${w ? ", " + esc(w) : ""}</small></li>`).join("");
   const h2 = (id, t) => `<h2 id="${id}">${t}</h2>`;
   const h3 = (id, t) => `<h3 id="${id}">${t}</h3>`;
   const body = `<div class="w wiki">
@@ -439,7 +436,7 @@ ${RINGKAS}
 
 ## Sertifikasi
 - [Claude 101](${CLAUDE_VERIFY}), Anthropic (Claude Academy), 16 Desember 2026
-${SERTIFIKASI.map(([n, o, w]) => `- ${n}, ${o}${w ? ", " + w : ""}`).join("\n")}
+${SERTIFIKASI.map(([n, o, w, d]) => `- ${n}, ${o}${w ? ", " + w : ""}`).join("\n")}
 
 ## Kedaulatan Rakyat (portofolio terbesar)
 ${KR_PERAN.map(([b, k]) => `- ${b}, ${k}`).join("\n")}
