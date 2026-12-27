@@ -43,8 +43,16 @@ const KLIEN = [
   ["Kuliner dan kafe", ["Syedep.id", "Moisan Coffee", "Rejih", "Qhome Food Cafe", "Boulevard Coffee and Eatery", "Davilla Kitchen", "Bakso Tel_kom", "La Barka by Raminten", "LaVana"]],
   ["Properti dan perumahan", ["Izpal Investama Properti", "Bukit Omah Sedayu", "Tjokro", "Adisukma Land Development", "PT Cahyo Griya Inti Santoso", "Amerta Residences", "Tenaya Casilla", "Habit at Seruma", "Griyo Santun Regency", "Graha Wijaya Land"]],
   ["Pemerintah, perbankan dan lembaga", ["Bank BPD DIY", "Pemda DIY", "Dinas Pertanahan dan Tata Ruang Kabupaten Gunungkidul", "Balai Pendidikan Menengah Kabupaten Bantul", "RS Islam Yogyakarta PDHI"]],
-  ["Event, ritel dan lainnya", ["Jogja Expo Center", "PICT Top of Jogja", "ECSA", "Qhomemart", "PT Jogja Graha Selaras (JGS)", "Muncul Grup"]],
+  ["Event, ritel dan lainnya", ["Jogja Expo Center", "Pictniq Top of Jogja", "ECSA", "Qhomemart", "PT Jogja Graha Selaras (JGS)", "Muncul Grup"]],
 ];
+// Situs resmi klien yang sudah dicek; nama tanpa entri tampil tanpa tautan.
+const KLIEN_URL = {
+  "Pemda DIY": "https://jogjaprov.go.id/",
+  "Dinas Pertanahan dan Tata Ruang Kabupaten Gunungkidul": "https://tataruang.gunungkidulkab.go.id/",
+  "Balai Pendidikan Menengah Kabupaten Bantul": "https://baldikbantul.jogjaprov.go.id/",
+  "RS Islam Yogyakarta PDHI": "https://rsiypdhi.com/",
+};
+const klienNama = (x) => KLIEN_URL[x] ? `<a href="${KLIEN_URL[x]}" rel="noopener">${esc(x)} ↗</a>` : esc(x);
 const KLIEN_JUMLAH = KLIEN.reduce((n, [, l]) => n + l.length, 0);
 
 // Linimasa biografi + CV. Tahun yang tidak pasti ditulis apa adanya.
@@ -77,9 +85,9 @@ const SEKILAS = [
 ];
 const PENGHARGAAN = ["Juara 1 MTQ Kabupaten Sleman cabang hafalan 30 juz dan tafsir bahasa Arab (2013)", "Juara 3 MHQ Mahasiswa se-Indonesia cabang Juz 30 (2013)", "Juara 2 Psycocup basket (sekitar 2012)", "Juara 1 Harapan tahfidz se-Bin Baz"];
 const SERTIFIKASI = [
-  ["Content Creator TikTok", "Kedaulatan Rakyat", "Januari sampai Juni 2026", "2026"],
-  ["The Amazing You 2020", "ESQ Leadership Center", "Desember 2020", "2020-12"],
-  ["ESQ Training Online", "ESQ Leadership Center", "2020", "2020"],
+  ["Content Creator TikTok", "Kedaulatan Rakyat", "Januari sampai Juni 2026", "2026", "https://www.kr.co.id/"],
+  ["The Amazing You 2020", "ESQ Leadership Center", "Desember 2020", "2020-12", "https://esqtraining.com/"],
+  ["ESQ Training Online", "ESQ Leadership Center", "2020", "2020", "https://esqtraining.com/"],
   ["Gapura Digital Yogyakarta, kelas pemasaran online", "Google", "April 2020", "2020-04"],
   ["Produksi, distribusi dan pemasaran UMKM", "Dinas Koperasi DIY", "", ""],
   ["Teknisi komputer, laptop dan jaringan", "IMDKOM", "setahun selepas SMA", ""],
@@ -136,7 +144,7 @@ const PERSON = {
   award: PENGHARGAAN,
   hasCredential: [
     { "@type": "EducationalOccupationalCredential", name: "Claude 101", credentialCategory: "certificate", dateCreated: "2026-12-16", url: "https://academy.claude.com/verify/713a50e550c79f73db695c6dcd40e525", recognizedBy: { "@type": "Organization", name: "Anthropic", url: "https://www.anthropic.com" } },
-    ...SERTIFIKASI.map(([name, org, , d]) => ({ "@type": "EducationalOccupationalCredential", name, credentialCategory: "certificate", ...(d ? { dateCreated: d } : {}), recognizedBy: { "@type": "Organization", name: org } })),
+    ...SERTIFIKASI.map(([name, org, , d, u]) => ({ "@type": "EducationalOccupationalCredential", name, credentialCategory: "certificate", ...(d ? { dateCreated: d } : {}), recognizedBy: { "@type": "Organization", name: org, ...(u ? { url: u } : {}) } })),
   ],
   memberOf: [{ "@type": "Organization", name: "Partai Rakyat Indonesia, DPD DI Yogyakarta" }, { "@type": "Organization", name: "Gekrafs DIY, Banom Kominfo" }, { "@type": "Organization", name: "Relawan Peduli Muslim" }, { "@type": "Organization", name: "Radio Antar Penduduk Indonesia (RAPI)" }],
   sameAs: SAME_AS,
@@ -152,8 +160,8 @@ h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02e
 body>nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 body>nav .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;flex-wrap:wrap;column-gap:12px}
 .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;text-decoration:none}.logo i{font-style:normal;color:var(--acc-t)}
-body>nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover,nav ul a[aria-current]{color:var(--ink)}
-@media (max-width:520px){nav ul{gap:14px;font-size:14px}nav ul li:first-child{display:none}}@media (max-width:400px){nav ul{gap:10px;font-size:13.5px}.logo{font-size:17px}}
+body>nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}body>nav ul a{text-decoration:none;color:var(--mute)}body>nav ul a:hover,body>nav ul a[aria-current]{color:var(--ink)}
+@media (max-width:520px){body>nav ul{gap:14px;font-size:14px}body>nav ul li:first-child{display:none}}@media (max-width:400px){body>nav ul{gap:10px;font-size:13.5px}.logo{font-size:17px}}
 .hero{padding-top:64px;padding-bottom:48px}
 .hero img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);display:block;margin-bottom:22px}
 .kick{font-size:14px;font-weight:600;color:var(--acc-t);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
@@ -196,7 +204,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 .tags li{border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:14.5px;background:var(--card)}.tags a{text-decoration:none;font-weight:600}.tags a:hover{color:var(--acc-t)}.tags small{color:var(--mute)}
 .klien{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .klien h3{font-size:19px;display:flex;justify-content:space-between;gap:8px}.klien h3 span{color:var(--acc-t);font-size:15px}
-.klien ul{margin:4px 0 0;padding:0 0 0 18px;color:var(--mute);font-size:15px}.klien li{margin:3px 0}
+.klien ul{margin:4px 0 0;padding:0 0 0 18px;color:var(--mute);font-size:15px}.klien li{margin:3px 0}.klien a{color:var(--acc-t);text-decoration-thickness:1px;text-underline-offset:2px}
 figure{margin:24px 0 0}figure img{width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line);background:#fff;display:block}figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
 .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
 .tl li{position:relative;padding:0 0 26px 26px}.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
@@ -222,9 +230,11 @@ figure{margin:24px 0 0}figure img{width:100%;height:auto;border-radius:var(--r);
 .wkr{display:flex;gap:16px;align-items:flex-start}.wkr img{flex:none;width:72px;height:72px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;border:1px solid var(--line)}
 .cert{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--acc);border-radius:var(--r);padding:18px;margin:8px 0 12px}
 .cert img{width:220px;max-width:100%;height:auto;border-radius:12px}.cert>div{flex:1 1 220px}.cert h3{font-size:24px;margin:0 0 6px}.cert .kick{margin:0 0 6px}.cert .btn{margin-top:4px;text-decoration:none}.wbody .cert .btn.p{color:var(--acc-ink)}
-@media (max-width:860px){.wiki{grid-template-columns:1fr}.ibox{grid-column:1;grid-row:2;position:static;max-height:none;overflow:visible;margin:8px 0 10px}.ibox img{max-width:220px;margin:0 auto 10px}.wbody{grid-row:3}}`;
+.hp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}.hp-lead{font-size:17.5px;max-width:68ch;margin:0 0 16px}
+.hp-toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0}.hp-toc a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14.5px}.hp-toc a:hover{border-color:var(--acc);color:var(--acc-t)}
+.hp .btn.p{text-decoration:none}.ibox.hp-box{grid-column:auto;grid-row:auto;position:static;max-height:none;overflow:visible}
+@media (max-width:860px){.hp{grid-template-columns:1fr}.wiki{grid-template-columns:1fr}.ibox{grid-column:1;grid-row:2;position:static;max-height:none;overflow:visible;margin:8px 0 10px}.ibox img{max-width:220px;margin:0 auto 10px}.wbody{grid-row:3}}`;
 
-const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c6f135'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%230e0f12'%3EAW%3C/text%3E%3C/svg%3E";
 
 function page({ path, title, desc, body, graph }) {
   const url = BASE + path;
@@ -234,7 +244,7 @@ function page({ path, title, desc, body, graph }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta name="author" content="Ardin Wicak"><meta name="theme-color" content="#0e0f12">
 <meta property="og:type" content="${path === "/" ? "profile" : "website"}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${PHOTO}"><meta property="og:locale" content="id_ID"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@ardinwicak">
-<link rel="icon" href="${ICON}"><link rel="alternate" type="application/rss+xml" title="Tulisan Ardin Wicak" href="${BASE}/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="alternate" type="application/rss+xml" title="Tulisan Ardin Wicak" href="${BASE}/rss.xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>
 <style>${CSS}</style></head><body>
@@ -262,10 +272,10 @@ function krSection() {
 }
 function klienLd() {
   let n = 0;
-  return { "@type": "ItemList", "@id": BASE + "/#klien", name: "Klien dan mitra Ardin Wicak", numberOfItems: KLIEN_JUMLAH, itemListElement: KLIEN.flatMap(([sek, l]) => l.map((name) => ({ "@type": "ListItem", position: ++n, item: { "@type": "Organization", name, description: "Sektor: " + sek } }))) };
+  return { "@type": "ItemList", "@id": BASE + "/#klien", name: "Klien dan mitra Ardin Wicak", numberOfItems: KLIEN_JUMLAH, itemListElement: KLIEN.flatMap(([sek, l]) => l.map((name) => ({ "@type": "ListItem", position: ++n, item: { "@type": "Organization", name, description: "Sektor: " + sek, ...(KLIEN_URL[name] ? { url: KLIEN_URL[name] } : {}) } }))) };
 }
 function klienSection(full) {
-  const grup = KLIEN.map(([sek, l]) => `<article class="card"><h3>${esc(sek)} <span>${l.length}</span></h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
+  const grup = KLIEN.map(([sek, l]) => `<article class="card"><h3>${esc(sek)} <span>${l.length}</span></h3><ul>${l.map((x) => `<li>${klienNama(x)}</li>`).join("")}</ul></article>`).join("");
   return `<section id="klien"><div class="w"><div class="sh"><h2>Klien dan mitra</h2>${full ? "" : `<a href="/profil">Profil lengkap →</a>`}</div>
 <p class="lead">${KLIEN_JUMLAH} brand, pengembang, instansi dan lembaga di Yogyakarta yang pernah bekerja sama dengan Ardin Wicak.</p>
 <div class="klien">${grup}</div>
@@ -279,6 +289,11 @@ function home({ tulisan, kegiatan }) {
 <p class="lead">Founder Conecta.id dan pembangun ekosistem digital Kedaulatan Rakyat. Menulis tentang teknologi, ekonomi dan kebijakan publik dari Yogyakarta.</p>
 <div class="cta"><a class="btn p" href="#karya">Lihat karya</a><a class="btn" href="/tulisan">Baca tulisan</a></div>
 <ul class="stats"><li><b>${tulisan.length}</b><span>tulisan terbit</span></li><li><b>6+</b><span>produk dan situs live</span></li><li><b>2010</b><span>mulai berkarya di web</span></li></ul></header>
+<section id="profil-singkat"><div class="w hp"><div><div class="sh"><h2>Profil singkat</h2><a href="/profil">Biografi lengkap →</a></div>
+<p class="hp-lead">${esc(RINGKAS)}</p>
+<nav class="hp-toc" aria-label="Isi biografi"><ul>${BAGIAN.filter(([id]) => !["referensi", "pranala"].includes(id)).map(([id, t]) => `<li><a href="/profil#${id}">${t}</a></li>`).join("")}</ul></nav>
+<a class="btn p" href="/profil">Baca biografi lengkap</a></div>
+<aside class="ibox hp-box" aria-label="Kotak info Ardin Wicak"><b class="ib-t">Ardin Wicak</b><table><tbody>${ibRows("/profil")}</tbody></table></aside></div></section>
 ${krSection()}
 <section id="karya"><div class="w"><div class="sh"><h2>Karya pilihan</h2></div><div class="grid">${karya}</div></div></section>
 ${klienSection(false)}
@@ -323,26 +338,28 @@ const BAGIAN = [
   ["pranala", "Pranala luar", []],
 ];
 
-function profil() {
-  const ref = (n) => `<sup class="ref"><a href="#ref-${n}">[${n}]</a></sup>`;
-  const ul = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-  const toc = `<nav class="toc" aria-label="Daftar isi"><b>Daftar isi</b><ol>${BAGIAN.map(([id, t, sub], i) => `<li><a href="#${id}"><span>${i + 1}</span> ${t}</a>${sub.length ? `<ol>${sub.map(([sid, st], j) => `<li><a href="#${sid}"><span>${i + 1}.${j + 1}</span> ${st}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}</ol></nav>`;
-  const ibox = `<aside class="ibox" aria-label="Kotak info"><b class="ib-t">Ardin Wicak</b><img src="${PHOTO}" alt="Foto Ardin Wicak" width="240" height="240" loading="eager"><table><tbody>
-<tr><th scope="row">Lahir</th><td>1990-an<br>Yogyakarta, Indonesia</td></tr>
+const ibRows = (pre) => `<tr><th scope="row">Lahir</th><td>1990-an<br>Yogyakarta, Indonesia</td></tr>
 <tr><th scope="row">Kebangsaan</th><td>Indonesia</td></tr>
 <tr><th scope="row">Pendidikan</th><td>Sastra Arab, Universitas Gadjah Mada (sampai semester 7)<br>Sastra Inggris, Universitas Terbuka (berjalan)</td></tr>
 <tr><th scope="row">Pekerjaan</th><td>Pendiri Conecta.id<br>Staf Direktur R&amp;D, KR Group</td></tr>
 <tr><th scope="row">Dikenal atas</th><td>Ekosistem digital Kedaulatan Rakyat, Conecta.id</td></tr>
 <tr><th scope="row">Jabatan</th><td>Ketua Arsip dan Epaper, Litbang KR<br>Ketua Banom Kominfo, Gekrafs DIY<br>Wakil Ketua I DPD DI Yogyakarta, Partai Rakyat Indonesia</td></tr>
-<tr><th scope="row">Sertifikasi</th><td><a href="#sertifikasi">Claude 101, Anthropic (2026)</a><br>dan ${SERTIFIKASI.length} sertifikat lain</td></tr>
+<tr><th scope="row">Sertifikasi</th><td><a href="${pre}#sertifikasi">Claude 101, Anthropic (2026)</a><br>dan ${SERTIFIKASI.length} sertifikat lain</td></tr>
 <tr><th scope="row">Situs web</th><td><a href="/">ardin.dev</a></td></tr>
 <tr><th scope="row">Media sosial</th><td><a href="https://www.instagram.com/ardinwicak/" rel="me noopener">@ardinwicak</a></td></tr>
-</tbody></table><div class="ib-cta"><a class="btn p" href="https://www.instagram.com/ardinwicak/" rel="noopener">Ikuti di Instagram</a><a class="btn" href="https://www.linkedin.com/in/ardinwicak/" rel="noopener">Terhubung di LinkedIn</a></div></aside>`;
+`;
+
+function profil() {
+  const ref = (n) => `<sup class="ref"><a href="#ref-${n}">[${n}]</a></sup>`;
+  const ul = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  const toc = `<nav class="toc" aria-label="Daftar isi"><b>Daftar isi</b><ol>${BAGIAN.map(([id, t, sub], i) => `<li><a href="#${id}"><span>${i + 1}</span> ${t}</a>${sub.length ? `<ol>${sub.map(([sid, st], j) => `<li><a href="#${sid}"><span>${i + 1}.${j + 1}</span> ${st}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}</ol></nav>`;
+  const ibox = `<aside class="ibox" aria-label="Kotak info"><b class="ib-t">Ardin Wicak</b><img src="${PHOTO}" alt="Foto Ardin Wicak" width="240" height="240" loading="eager"><table><tbody>
+${ibRows("")}</tbody></table><div class="ib-cta"><a class="btn p" href="https://www.instagram.com/ardinwicak/" rel="noopener">Ikuti di Instagram</a><a class="btn" href="https://www.linkedin.com/in/ardinwicak/" rel="noopener">Terhubung di LinkedIn</a></div></aside>`;
   const peran = KR_PERAN.map(([b, k]) => `<li><b>${esc(b)}</b><small>${esc(k)}</small></li>`).join("");
   const krKarya = KR_KARYA.map(([n, d, u]) => `<li>${u ? `<a href="${u}" rel="noopener">${esc(n)} ↗</a>` : `<b>${esc(n)}</b>`} <small>${esc(d)}</small></li>`).join("");
   const tl = LINIMASA.map(([y, h, t]) => `<li>${/^\d{4}(–\d{4})?$/.test(y) ? `<time datetime="${y.slice(0, 4)}">${esc(y)}</time>` : `<span class="t">${esc(y)}</span>`}<h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join("");
-  const grup = KLIEN.map(([sek, l]) => `<article class="card"><h3>${esc(sek)} <span>${l.length}</span></h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
-  const sert = SERTIFIKASI.map(([n, o, w, d]) => `<li><b>${esc(n)}</b><small>${esc(o)}${w ? ", " + esc(w) : ""}</small></li>`).join("");
+  const grup = KLIEN.map(([sek, l]) => `<article class="card"><h3>${esc(sek)} <span>${l.length}</span></h3><ul>${l.map((x) => `<li>${klienNama(x)}</li>`).join("")}</ul></article>`).join("");
+  const sert = SERTIFIKASI.map(([n, o, w, d, u]) => `<li><b>${esc(n)}</b><small>${u ? `<a href="${u}" rel="noopener">${esc(o)} ↗</a>` : esc(o)}${w ? ", " + esc(w) : ""}</small></li>`).join("");
   const h2 = (id, t) => `<h2 id="${id}">${t}</h2>`;
   const h3 = (id, t) => `<h3 id="${id}">${t}</h3>`;
   const body = `<div class="w wiki">
@@ -436,7 +453,7 @@ ${RINGKAS}
 
 ## Sertifikasi
 - [Claude 101](${CLAUDE_VERIFY}), Anthropic (Claude Academy), 16 Desember 2026
-${SERTIFIKASI.map(([n, o, w, d]) => `- ${n}, ${o}${w ? ", " + w : ""}`).join("\n")}
+${SERTIFIKASI.map(([n, o, w, d, u]) => `- ${n}, ${u ? `[${o}](${u})` : o}${w ? ", " + w : ""}`).join("\n")}
 
 ## Kedaulatan Rakyat (portofolio terbesar)
 ${KR_PERAN.map(([b, k]) => `- ${b}, ${k}`).join("\n")}
@@ -446,7 +463,7 @@ ${KR_KARYA.map(([n, d, u]) => `- ${u ? `[${n}](${u})` : n}: ${d}`).join("\n")}
 ${KARYA.map(([n, d, u]) => `- ${u ? `[${n}](${u})` : n}: ${d}`).join("\n")}
 
 ## Klien dan mitra (${KLIEN_JUMLAH})
-${KLIEN.map(([sek, l]) => `- ${sek}: ${l.join(", ")}`).join("\n")}
+${KLIEN.map(([sek, l]) => `- ${sek}: ${l.map((x) => KLIEN_URL[x] ? `[${x}](${KLIEN_URL[x]})` : x).join(", ")}`).join("\n")}
 
 ## Linimasa
 ${LINIMASA.map(([y, h, t]) => `- ${y}: ${h}. ${t}`).join("\n")}
