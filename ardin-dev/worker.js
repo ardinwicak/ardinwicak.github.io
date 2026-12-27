@@ -218,7 +218,7 @@ figure{margin:24px 0 0}figure img{width:100%;height:auto;border-radius:var(--r);
 .wkr{display:flex;gap:16px;align-items:flex-start}.wkr img{flex:none;width:72px;height:72px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;border:1px solid var(--line)}
 .cert{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--acc);border-radius:var(--r);padding:18px;margin:8px 0 12px}
 .cert img{width:220px;max-width:100%;height:auto;border-radius:12px}.cert>div{flex:1 1 220px}.cert h3{font-size:24px;margin:0 0 6px}.cert .kick{margin:0 0 6px}.cert .btn{margin-top:4px;text-decoration:none}.wbody .cert .btn.p{color:var(--acc-ink)}
-@media (max-width:860px){.wiki{grid-template-columns:1fr}.ibox{grid-column:1;grid-row:2;position:static;margin:8px 0 10px}.ibox img{max-width:220px;margin:0 auto 10px}.wbody{grid-row:3}}`;
+@media (max-width:860px){.wiki{grid-template-columns:1fr}.ibox{grid-column:1;grid-row:2;position:static;max-height:none;overflow:visible;margin:8px 0 10px}.ibox img{max-width:220px;margin:0 auto 10px}.wbody{grid-row:3}}`;
 
 const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c6f135'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%230e0f12'%3EAW%3C/text%3E%3C/svg%3E";
 
