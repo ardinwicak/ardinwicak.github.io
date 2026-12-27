@@ -152,8 +152,8 @@ h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02e
 body>nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 body>nav .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;flex-wrap:wrap;column-gap:12px}
 .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;text-decoration:none}.logo i{font-style:normal;color:var(--acc-t)}
-body>nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover,nav ul a[aria-current]{color:var(--ink)}
-@media (max-width:520px){nav ul{gap:14px;font-size:14px}nav ul li:first-child{display:none}}@media (max-width:400px){nav ul{gap:10px;font-size:13.5px}.logo{font-size:17px}}
+body>nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}body>nav ul a{text-decoration:none;color:var(--mute)}body>nav ul a:hover,body>nav ul a[aria-current]{color:var(--ink)}
+@media (max-width:520px){body>nav ul{gap:14px;font-size:14px}body>nav ul li:first-child{display:none}}@media (max-width:400px){body>nav ul{gap:10px;font-size:13.5px}.logo{font-size:17px}}
 .hero{padding-top:64px;padding-bottom:48px}
 .hero img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);display:block;margin-bottom:22px}
 .kick{font-size:14px;font-weight:600;color:var(--acc-t);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
